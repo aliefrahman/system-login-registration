@@ -1,125 +1,124 @@
-# Secure Login & Registration System
+# Secure Login & Registration System (MVC + PostgreSQL)
 
-A secure PHP-based authentication system with user roles and email verification.
+A secure PHP 8+ MVC authentication system with multi-role access control (`user`/`admin`), CSRF protection, and PostgreSQL (`PDO`).
 
 ## Features
 
-- User registration with email verification
-- Secure login system
-- Role-based access control (User/Admin)
-- CSRF protection
-- Password hashing
-- Input sanitization
+- Clean MVC architecture (front controller, router, controllers, models, views, layouts)
+- PostgreSQL database connection using `PDO` (`pdo_pgsql`) with prepared statements
+- Environment configuration via `.env`
+- User registration with email verification token (`random_bytes`)
+- Secure login system with `password_hash` / `password_verify` and session ID regeneration
+- Role-based access control (`user` / `admin`)
+- CSRF token protection on all `POST` forms
+- XSS protection via output escaping helper
 - Responsive UI with Bootstrap 5
-- Modern UI/UX design
 
 ## Technologies
 
-- PHP 8.0+
-- MySQL/MariaDB
+- PHP 8.0+ (with `pdo_pgsql` extension)
+- PostgreSQL
 - Bootstrap 5
-- HTML5
-- CSS3
-- JavaScript
-- Nginx/Apache
-
-## Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/aliefrahman/system-login-registration.git
-```
-
-2. Configure your web server (Nginx/Apache)
-
-3. Create database and import schema:
-
-```sql
-CREATE DATABASE login_system;
-USE login_system;
-
-CREATE TABLE users (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    role ENUM('user', 'admin') DEFAULT 'user',
-    verification_code VARCHAR(255),
-    is_verified BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-4. Update configuration:
-
-```php
-// config.php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'your_username');
-define('DB_PASS', 'your_password');
-define('DB_NAME', 'login_system');
-```
+- HTML5, CSS3, JavaScript
+- Nginx / Apache
 
 ## Directory Structure
 
-```
+```text
 system-login-registration/
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── script.js
-├── includes/
-│   ├── config.php
-│   └── functions.php
-├── index.php
-├── login.php
-└──register.php
+├── app/
+│   ├── Config/
+│   │   └── config.php              # Application, session, and DB configuration
+│   ├── Controllers/
+│   │   ├── AuthController.php      # Login, register, verify, logout handlers
+│   │   └── DashboardController.php # Admin & user dashboards
+│   ├── Core/
+│   │   ├── Controller.php          # Base controller (views, redirects, auth/CSRF guards)
+│   │   ├── Database.php            # Singleton PDO PostgreSQL connection
+│   │   ├── Env.php                 # Lightweight .env loader
+│   │   ├── Router.php              # GET/POST front-controller router
+│   │   ├── Security.php            # CSRF tokens, escaping, sanitization
+│   │   └── Session.php             # Secure session & flash message helpers
+│   ├── Models/
+│   │   └── User.php                # User queries with PDO prepared statements
+│   └── Views/
+│       ├── auth/
+│       │   └── index.php           # Login & Register forms
+│       ├── dashboard/
+│       │   ├── admin.php           # Admin dashboard view
+│       │   └── user.php            # User dashboard view
+│       └── layouts/
+│           ├── auth.php            # Auth layout
+│           └── main.php            # Dashboard layout
+├── database/
+│   └── schema.sql                  # PostgreSQL schema
+├── public/
+│   ├── .htaccess                   # Apache rewrite rules
+│   ├── index.php                   # Front controller
+│   └── assets/
+│       ├── css/
+│       │   └── style.css
+│       └── js/
+│           └── script.js
+├── .env.example
+├── .gitignore
+└── README.md
 ```
+
+## Installation
+
+1. Copy environment file and update your PostgreSQL credentials:
+
+```bash
+cp .env.example .env
+```
+
+2. Create the PostgreSQL database and import the schema:
+
+```bash
+createdb multi_role_auth
+psql -d multi_role_auth -f database/schema.sql
+```
+
+3. Run locally with PHP's built-in server:
+
+```bash
+php -S localhost:8000 -t public
+```
+
+4. For Apache/Nginx, set the document root to the `public/` directory.
+
+## Routes
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/` or `/login` | Show login form |
+| `POST` | `/login` | Authenticate user |
+| `GET` | `/register` | Show registration form |
+| `POST` | `/register` | Register new user |
+| `GET` | `/verify?code=...` | Verify user email |
+| `POST` | `/logout` | Logout user (CSRF protected) |
+| `GET` | `/dashboard` | Redirect to dashboard by role |
+| `GET` | `/admin/dashboard` | Admin dashboard (`admin` only) |
+| `GET` | `/user/dashboard` | User dashboard (`user` only) |
 
 ## Security Features
 
-- Password hashing using PASSWORD_DEFAULT
-- CSRF token protection
-- Email verification
-- Input sanitization
-- Prepared statements for SQL
-- Role-based access control
-- Session security
-
-## Usage
-
-1. Access registration page:
-
-register.php
-
-2. Fill required information
-3. Verify email through sent link
-4. Login with credentials
-5. Access features based on role
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch
-3. Commit changes
-4. Push to branch
-5. Create Pull Request
+- Password hashing using `PASSWORD_DEFAULT`
+- CSRF token validation with `hash_equals`
+- `session_regenerate_id(true)` on login
+- `HttpOnly` & `SameSite=Strict` session cookies
+- Parameterized PDO prepared statements (PostgreSQL)
+- Cryptographically secure verification tokens (`random_bytes`)
+- Output escaping via `htmlspecialchars`
+- Credentials isolated in `.env` (gitignored)
 
 ## License
 
 MIT License
 
-## Authors
+## Author
 
 - Aliefrahman <aliefrahman@gmail.com>
-
-### 📱 Social/Contact
-
 - GitHub: [@aliefrahman](https://github.com/aliefrahman)
 - Instagram: [aliefrahman.id](https://www.instagram.com/aliefrahman.id)
-
-```
-
-```
