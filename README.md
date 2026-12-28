@@ -118,7 +118,7 @@ MIT License
 ### 📱 Social/Contact
 
 - GitHub: [@aliefrahman](https://github.com/aliefrahman)
-- LinkedIn: [Aliefrahman](https://linkedin.com/in/aliefrahman)
+- Instagram: [aliefrahman.id](https://www.instagram.com/aliefrahman.id)
 
 ```
 
