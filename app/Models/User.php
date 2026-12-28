@@ -50,6 +50,8 @@ class User
             'SELECT id, name, email, is_verified
              FROM users
              WHERE verification_code = :code
+               AND verification_expires_at IS NOT NULL
+               AND verification_expires_at > NOW()
              LIMIT 1'
         );
         $stmt->execute(['code' => $code]);
@@ -71,11 +73,14 @@ class User
         string $email,
         string $hashedPassword,
         string $role,
-        string $verificationCode
+        string $verificationCode,
+        int $verificationTtlSeconds = 86400
     ): int {
+        $expiresAt = gmdate('Y-m-d H:i:sP', time() + $verificationTtlSeconds);
+
         $stmt = $this->db->prepare(
-            'INSERT INTO users (name, email, password, role, verification_code, is_verified)
-             VALUES (:name, :email, :password, :role, :verification_code, FALSE)
+            'INSERT INTO users (name, email, password, role, verification_code, verification_expires_at, is_verified)
+             VALUES (:name, :email, :password, :role, :verification_code, :verification_expires_at, FALSE)
              RETURNING id'
         );
         $stmt->execute([
@@ -84,6 +89,7 @@ class User
             'password' => $hashedPassword,
             'role' => $role,
             'verification_code' => $verificationCode,
+            'verification_expires_at' => $expiresAt,
         ]);
 
         return (int) $stmt->fetchColumn();
@@ -93,7 +99,7 @@ class User
     {
         $stmt = $this->db->prepare(
             'UPDATE users
-             SET is_verified = TRUE, verification_code = NULL
+             SET is_verified = TRUE, verification_code = NULL, verification_expires_at = NULL
              WHERE id = :id'
         );
 

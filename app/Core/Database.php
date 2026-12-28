@@ -38,7 +38,8 @@ class Database
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         } catch (PDOException $e) {
-            throw new RuntimeException('Koneksi database PostgreSQL gagal: ' . $e->getMessage(), 0, $e);
+            error_log('PostgreSQL connection failed: ' . $e->getMessage());
+            throw new RuntimeException('Koneksi database gagal. Silakan coba lagi nanti.');
         }
     }
 

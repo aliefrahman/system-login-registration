@@ -156,7 +156,7 @@ $flashIcon = match ($flash['type'] ?? '') {
               <div class="invalid-feedback">Password minimal 6 karakter.</div>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-4">
               <label for="registerPasswordConfirm" class="form-label fw-medium small text-secondary">Ulangi Password</label>
               <div class="input-group input-group-elevated">
                 <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
@@ -166,17 +166,6 @@ $flashIcon = match ($flash['type'] ?? '') {
                 </button>
               </div>
               <div class="invalid-feedback">Konfirmasi password harus sama dengan password.</div>
-            </div>
-
-            <div class="mb-4">
-              <label for="registerRole" class="form-label fw-medium small text-secondary">Peran (Role)</label>
-              <div class="input-group input-group-elevated">
-                <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
-                <select id="registerRole" name="role" class="form-select" required>
-                  <option value="user">User — Akses standar</option>
-                  <option value="admin">Admin — Akses penuh</option>
-                </select>
-              </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-auth w-100 d-flex align-items-center justify-content-center gap-2 mb-3">

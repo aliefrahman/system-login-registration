@@ -42,6 +42,13 @@ if ($config['app']['debug']) {
     error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
 }
 
+// Security response headers (covers Nginx and PHP built-in server as well as Apache)
+header_remove('X-Powered-By');
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+
 // Start secure session & initialize CSRF token
 Session::start($config['session']);
 Security::getCsrfToken();
