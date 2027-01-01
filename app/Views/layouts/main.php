@@ -31,26 +31,38 @@ $initial = strtoupper(substr($userName, 0, 1) ?: 'U');
         <span class="brand-badge">
           <i class="bi bi-shield-lock-fill"></i>
         </span>
-        <span>Multi-Role Auth</span>
+        <span>Secure-Auth</span>
       </a>
 
       <div class="d-flex align-items-center gap-2 gap-md-3">
-        <div class="user-chip d-flex align-items-center gap-2">
-          <span class="user-avatar"><?= Security::e($initial) ?></span>
-          <div class="d-none d-sm-flex flex-column lh-sm">
-            <span class="fw-semibold text-dark small"><?= Security::e($userName) ?></span>
-            <span class="text-muted role-micro text-uppercase"><?= Security::e($role) ?></span>
+        <div class="d-flex align-items-center gap-2 gap-md-3">
+          <?php if ($role === 'admin'): ?>
+            <a href="/admin/users" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1 rounded-pill px-3">
+              <i class="bi bi-people-fill"></i>
+              <span class="d-none d-sm-inline">Users</span>
+            </a>
+            <a href="/admin/roles" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1 rounded-pill px-3">
+              <i class="bi bi-shield-check"></i>
+              <span class="d-none d-sm-inline">Roles</span>
+            </a>
+          <?php endif; ?>
+          <div class="user-chip d-flex align-items-center gap-2">
+            <div class="user-chip d-flex align-items-center gap-2">
+              <span class="user-avatar"><?= Security::e($initial) ?></span>
+              <div class="d-none d-sm-flex flex-column lh-sm">
+                <span class="fw-semibold text-dark small"><?= Security::e($userName) ?></span>
+                <span class="text-muted role-micro text-uppercase"><?= Security::e($role) ?></span>
+              </div>
+            </div>
+            <form method="POST" action="/logout" class="m-0">
+              <?= Security::csrfField() ?>
+              <button type="submit" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 rounded-pill px-3">
+                <i class="bi bi-box-arrow-right"></i>
+                <span class="d-none d-sm-inline">Logout</span>
+              </button>
+            </form>
           </div>
         </div>
-        <form method="POST" action="/logout" class="m-0">
-          <?= Security::csrfField() ?>
-          <button type="submit" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 rounded-pill px-3">
-            <i class="bi bi-box-arrow-right"></i>
-            <span class="d-none d-sm-inline">Logout</span>
-          </button>
-        </form>
-      </div>
-    </div>
   </nav>
 
   <main class="container py-4 py-md-5 flex-grow-1">

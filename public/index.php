@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Controllers\AuthController;
+use App\Controllers\RoleController;
+use App\Controllers\UserController;
 use App\Controllers\DashboardController;
 use App\Core\Database;
 use App\Core\Env;
@@ -69,6 +71,19 @@ $router->post('/logout', [AuthController::class, 'logout']);
 
 $router->get('/dashboard', [DashboardController::class, 'index']);
 $router->get('/admin/dashboard', [DashboardController::class, 'admin']);
+$router->get('/admin/roles', [RoleController::class, 'index']);
+$router->get('/admin/roles/create', [RoleController::class, 'create']);
+$router->post('/admin/roles/create', [RoleController::class, 'store']);
+$router->get('/admin/roles/{id}/edit', [RoleController::class, 'edit']);
+$router->post('/admin/roles/{id}/edit', [RoleController::class, 'update']);
+$router->post('/admin/roles/{id}/delete', [RoleController::class, 'destroy']);
+
+$router->get('/admin/users', [UserController::class, 'index']);
+$router->get('/admin/users/create', [UserController::class, 'create']);
+$router->post('/admin/users/create', [UserController::class, 'store']);
+$router->get('/admin/users/{id}/edit', [UserController::class, 'edit']);
+$router->post('/admin/users/{id}/edit', [UserController::class, 'update']);
+$router->post('/admin/users/{id}/delete', [UserController::class, 'destroy']);
 $router->get('/user/dashboard', [DashboardController::class, 'user']);
 
 // Dispatch request

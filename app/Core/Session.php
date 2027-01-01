@@ -11,6 +11,12 @@ class Session
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
         }
+        // penambahan untuk memastikan direktori sesi ada sebelum memulai sesi
+        $sessionPath = (defined('BASE_PATH') ? BASE_PATH : dirname(__DIR__, 2)) . '/storage/sessions';
+        if (!is_dir($sessionPath)) {
+            mkdir($sessionPath, 0770, true);
+        }
+        session_save_path($sessionPath);
 
         session_set_cookie_params([
             'lifetime' => (int) ($config['lifetime'] ?? 0),
@@ -65,7 +71,7 @@ class Session
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['name'] = (string) $user['name'];
         $_SESSION['email'] = (string) $user['email'];
-        $_SESSION['role'] = (string) $user['role'];
+        $_SESSION['role'] = (string) ($user['role_slug'] ?? $user['role'] ?? 'user');
     }
 
     public static function isAuthenticated(): bool
