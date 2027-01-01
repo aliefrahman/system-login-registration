@@ -60,7 +60,7 @@ $initial = strtoupper(substr($userName, 0, 1) ?: 'U');
   <footer class="py-3 text-center text-muted small border-top bg-white">
     <div class="container">
       <i class="bi bi-shield-check text-primary me-1"></i>
-      Secure MVC Authentication &middot; PostgreSQL (PDO)
+      Secure MVC Authentication &middot; PostgreSQL.
     </div>
   </footer>
 
