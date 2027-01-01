@@ -98,6 +98,7 @@ class User
             'password' => $hashedPassword,
             'role_id' => (int) $role['id'],
             'verification_code' => $verificationCode,
+            'verification_expires_at' => $expiresAt,
         ]);
 
         return (int) $stmt->fetchColumn();
@@ -107,7 +108,7 @@ class User
     {
         $stmt = $this->db->prepare(
             'UPDATE users
-             SET is_verified = TRUE, verification_code = NULL
+             SET is_verified = TRUE, verification_code = NULL, verification_expires_at = NULL
              WHERE id = :id'
         );
 

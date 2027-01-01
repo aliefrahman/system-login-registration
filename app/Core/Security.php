@@ -53,6 +53,6 @@ class Security
 
     public static function sanitizeEmail(string $email): string
     {
-        return filter_var(trim($email), FILTER_SANITIZE_EMAIL) ?: '';
+        return strtolower(filter_var(trim($email), FILTER_SANITIZE_EMAIL) ?: '');
     }
 }
