@@ -71,7 +71,7 @@ class AuthController extends Controller
         Session::loginUser($user);
         Security::regenerateCsrfToken();
 
-        $this->redirect($this->dashboardPathForRole((string) $user['role']));
+        $this->redirect($this->dashboardPathForRole((string) ($user['role_slug'] ?? $user['role'] ?? 'user')));
     }
 
     public function register(): void

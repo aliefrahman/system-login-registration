@@ -31,7 +31,23 @@ class Router
         $httpMethod = strtoupper($method);
         $path = $this->normalize((string) (parse_url($uri, PHP_URL_PATH) ?: '/'));
 
+        // exact match first
         $handler = $this->routes[$httpMethod][$path] ?? null;
+        $params = [];
+        if ($handler === null) {
+            foreach ($this->routes[$httpMethod] as $route => $h) {
+                $pattern = preg_replace('#\{[a-zA-Z_]+\}#', '([^/]+)', $route);
+                if ($pattern === $route) {
+                    continue;
+                }
+                if (preg_match('#^' . $pattern . '$#', $path, $m)) {
+                    array_shift($m);
+                    $params = array_map(static fn ($v): int|string => is_numeric($v) ? (int) $v : $v, $m);
+                    $handler = $h;
+                    break;
+                }
+            }
+        }
 
         if ($handler === null) {
             http_response_code(404);
@@ -41,7 +57,7 @@ class Router
 
         [$controllerClass, $action] = $handler;
         $controller = new $controllerClass();
-        $controller->$action();
+        $controller->$action(...$params);
     }
 
     private function normalize(string $path): string
